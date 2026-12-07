@@ -82,4 +82,4 @@ def predict(
     print(probabilities)
     predictions = numpy.argmax(probabilities, axis=1)
 
-    return classes[predictions]
+    return numpy.array(classes)[predictions]

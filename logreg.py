@@ -1,4 +1,5 @@
 
+
 from src.normalize_features import prepare_dataframe, min_max_scale
 import numpy
 from src.ova import train_ova, predict
@@ -16,18 +17,22 @@ X = X.to_numpy(dtype=numpy.float64)
 
 W,B,C = train_ova(X, y)
 
+numpy.savez("model.npz", weights=W,
+    bias=B,
+    classes=numpy.array(C, dtype=str))
+
 print(W)
 print(B)
 print(C)
 
-X = df.filter(pandas.col('Hogwarts House') == 'Gryffindor')
-X = X.drop(columns=['Index', 'Last Name' ,'First Name', 'Birthday', 'Hogwarts House'])
-X = X.replace('Left', -1).replace('Right', 1)
-X = X.fillna(0)
-X = min_max_scale(X)
-print(X)
+# X = df.filter(pandas.col('Hogwarts House') == 'Ravenclaw')
+# X = X.drop(columns=['Index', 'Last Name' ,'First Name', 'Birthday', 'Hogwarts House'])
+# X = X.replace('Left', -1).replace('Right', 1)
+# X = X.fillna(0)
+# X = min_max_scale(X)
+# print(X)
 
-X = X.to_numpy(dtype=numpy.float64)
-r = predict(X, W, B, C)
+# X = X.to_numpy(dtype=numpy.float64)
+# r = predict(X, W, B, C)
 
-print(r)
+# print(r)
