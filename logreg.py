@@ -1,3 +1,4 @@
+from src.normalize_features import scale
 
 
 from src.normalize_features import prepare_dataframe, min_max_scale
@@ -12,14 +13,17 @@ y = df['Hogwarts House']
 X = df.copy()
 
 X = prepare_dataframe(X)
-X = min_max_scale(X)
+x_min, x_max = X.min(), X.max()
+X = scale(X, x_min, x_max)
 X = X.to_numpy(dtype=numpy.float64)
 
 W,B,C = train_ova(X, y)
 
 numpy.savez("model.npz", weights=W,
     bias=B,
-    classes=numpy.array(C, dtype=str))
+    classes=numpy.array(C, dtype=str),
+    x_min = numpy.asarray(x_min, dtype=numpy.float64),
+    x_max = numpy.asarray(x_max, dtype=numpy.float64))
 
 print(W)
 print(B)

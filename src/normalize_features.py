@@ -18,6 +18,10 @@ def normalizeDataFrame(df: DataFrame) -> DataFrame:
 def min_max_scale(df: DataFrame):
     return (df-df.min())/(df.max()-df.min())
 
+def scale(df: DataFrame, X_min, X_max):
+    return (df - X_min) / (X_max - X_min)
+
+
 def std_scale(df: DataFrame):
     return (df-df.mean())/df.std()
 

@@ -79,7 +79,7 @@ def predict(
     probabilities = sigmoïd(
         numpy.dot(X, weights.T) + biases
     )
-    print(probabilities)
+    # print(probabilities)
     predictions = numpy.argmax(probabilities, axis=1)
 
     return numpy.array(classes)[predictions]
