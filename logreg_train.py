@@ -20,7 +20,7 @@ try :
     X = scale(X, x_min, x_max)
 
     print("start")
-    W,B,C = train_ova(X, y, batch_number=50)
+    W,B,C = train_ova(X, y, batch_number=1)
     print("finish")
 
     numpy.savez("model.npz", weights=W,
