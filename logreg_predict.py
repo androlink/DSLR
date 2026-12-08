@@ -18,15 +18,6 @@ try:
     classes = data["classes"].tolist()
     x_min, x_max = data["x_min"], data["x_max"]
 
-    print("Weights:")
-    print(weights)
-
-    print("Bias:")
-    print(bias)
-
-    print("Classes:")
-    print(classes)
-
 
     # X = df.filter(pandas.col('Hogwarts House') == 'Ravenclaw')
     indices = X["Index"]
@@ -38,19 +29,16 @@ try:
     X = X.to_numpy(dtype=numpy.float64)
     predictions = predict(X, weights, bias, classes)
 
-    print("Predictions: ")
     data = numpy.column_stack((indices, predictions))
     numpy.savetxt(
         "house.csv",
         data,
         delimiter=",",
         fmt="%s",
-        header="Index,House",
+        header="Index,Hogwarts House",
         comments="")
 
-    for index, result in zip(indices, predictions):
-        print(f"{index},{result}")
-
+    print("Predictions printed in house.csv")
 
 except FileNotFoundError as e:
     print("invalid file name: ", e)

@@ -20,7 +20,7 @@ try :
     X = scale(X, x_min, x_max)
 
     print("start")
-    W,B,C = train_ova(X, y, batch_number=1)
+    W,B,C = train_ova(X, y, batch_number=50)
     print("finish")
 
     numpy.savez("model.npz", weights=W,
@@ -29,9 +29,6 @@ try :
         x_min = numpy.asarray(x_min, dtype=numpy.float64),
         x_max = numpy.asarray(x_max, dtype=numpy.float64))
 
-    print(W)
-    print(B)
-    print(C)
 except FileNotFoundError as e:
     print("invalid file name: ", e)
     sys.exit(2)

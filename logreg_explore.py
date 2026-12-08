@@ -18,6 +18,12 @@ try:
     print("Classes:")
     print(classes)
 
+    print("x_min:")
+    print(x_min)
+
+    print("x_max:")
+    print(x_max)
+
 except FileNotFoundError as e:
     print("invalid file name: ", e)
     sys.exit(2)
