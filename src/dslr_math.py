@@ -65,7 +65,6 @@ def dslr_normalize(l: list[float]) -> list[float]:
 
   return [((x - xMin) / (xMax - xMin)) * 2 - 1 for x in l]
 
-
 if __name__ == "__main__":
 	assert 2 == dslr_mean([0, 1, 2, 3, 4]), "mean"
 	assert 1 == dslr_count([0, 1, 2, 3, 4], 2), "count"
