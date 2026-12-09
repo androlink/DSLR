@@ -2,7 +2,7 @@ import sys
 from src.normalize_features import scale
 
 
-from src.normalize_features import prepare_dataframe, min_max_scale
+from src.normalize_features import prepare_dataframe
 import numpy
 from src.ova import train_ova
 import pandas
@@ -20,7 +20,7 @@ try :
     X = scale(X, x_min, x_max)
 
     print("start")
-    W,B,C = train_ova(X, y, batch_number=50)
+    W,B,C = train_ova(X, y, batch_number=1, epochs=1000)
     print("finish")
 
     numpy.savez("model.npz", weights=W,

@@ -1,16 +1,15 @@
 import pandas
 from src.features_enum import Features
-from src.visualizer_cli import VisualizerCli
 from src.visualizer import Visuliazer
 
 if __name__ == '__main__':
-  cli = VisualizerCli()
-  
-  if not cli.filePath.endswith(".csv") :
-    print("scatter_plot.py only takes one .csv file as argument")
-    exit()
+  try:
+    df = pandas.read_csv("data/dataset_train.csv")
+  except Exception as e:
+    print(f"Error: ({e})")
+    exit(1)
     
-  visuliazer = Visuliazer(pandas.read_csv(cli.filePath), ['Index', 'Last Name' ,'First Name', 'Best Hand', 'Birthday'], showTicks=False)
+  visuliazer = Visuliazer(df, ['Index', 'Last Name' ,'First Name', 'Best Hand', 'Birthday'], showTicks=False)
   visuliazer.rows = visuliazer.columns = numFeatures = len(Features)
   
   for i, fi in enumerate(Features):
