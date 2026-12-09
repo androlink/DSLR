@@ -36,8 +36,12 @@ if __name__ == '__main__':
   if not app.filePath.endswith(".csv") :
     print("describe.py only takes one .csv file as argument")
     exit()
-  
-  dataFrame: pandas.DataFrame = pandas.read_csv(app.filePath)
+
+  try:
+    dataFrame: pandas.DataFrame = pandas.read_csv(app.filePath)
+  except Exception as e:
+    print(f"Error: ({e})")
+    exit(1)  
   
   for value in app.include:
     if value not in Features:
