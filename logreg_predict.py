@@ -1,6 +1,6 @@
 from sys import exit
 import sys
-from src.normalize_features import min_max_scale, scale
+from src.normalize_features import  scale
 from src.ova import predict
 import numpy
 import pandas

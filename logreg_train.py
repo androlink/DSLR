@@ -2,7 +2,7 @@ import sys
 from src.normalize_features import scale
 
 
-from src.normalize_features import prepare_dataframe, min_max_scale
+from src.normalize_features import prepare_dataframe
 import numpy
 from src.ova import train_ova
 import pandas
