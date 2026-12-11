@@ -8,6 +8,7 @@ try:
     bias = data["bias"]
     classes = data["classes"].tolist()
     x_min, x_max = data["x_min"], data["x_max"]
+    retained = data["retained"]
 
     print("Weights:")
     print(weights)
@@ -23,6 +24,9 @@ try:
 
     print("x_max:")
     print(x_max)
+
+    print("retained")
+    print(retained)
 
 except FileNotFoundError as e:
     print("invalid file name: ", e)

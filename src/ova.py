@@ -13,22 +13,26 @@ def train_binary(
     y_binary: NDArray[numpy.float64],
     learning_rate: float=0.1,
     epochs:int=1000,
-    batch_number: int = 1
+    batch_size: int = 20
 ):
     # m: number of train sample (students)
     # n: number of features
 
     X = df.to_numpy(dtype=numpy.float64)
     n = X.shape[1]
+    rng = numpy.random.default_rng(42)
 
-    weights = numpy.zeros(n)
+    weights = rng.random(n)
+    # weights = numpy.zeros(n)
     bias = 0
 
-    x_batches = numpy.array_split(X, batch_number)
-    y_batches = numpy.array_split(y_binary, batch_number)
-
     for i in range(epochs):
-        for x_batch, y_batch in zip(x_batches, y_batches):
+
+        for i in range(10):
+            indices = numpy.random.choice(X.shape[0], size=batch_size, replace=False)
+
+            x_batch = X[indices]
+            y_batch = y_binary[indices]
             m = len(x_batch)
 
             predictions = probability(x_batch, weights, bias)
@@ -58,7 +62,7 @@ def train_ova(
     y: NDArray[numpy.int64],
     learning_rate: float = 0.1,
     epochs: int = 1000,
-    batch_number: int = 1
+    batch_size: int = 20
 ) -> tuple[NDArray[numpy.float64], NDArray[numpy.float64], NDArray[numpy.int64]]:
 
 
@@ -68,7 +72,7 @@ def train_ova(
     for c in classes:
         print(f"train {c}")
         y_binary = (y == c).astype(numpy.int64)
-        weights, bias = train_binary(X, y_binary, learning_rate, epochs, batch_number)
+        weights, bias = train_binary(X, y_binary, learning_rate, epochs, batch_size)
 
         all_weights.append(weights)
         all_biases.append(bias)

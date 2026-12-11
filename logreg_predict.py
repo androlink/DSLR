@@ -9,19 +9,19 @@ try:
     data_set = sys.argv[1]
     df = pandas.read_csv(data_set)
 
-    X = df.copy()
+    features_raw = df.copy()
 
-    data = numpy.load("model.npz")
+    model_raw = numpy.load("model.npz")
 
-    weights = data["weights"]
-    bias = data["bias"]
-    classes = data["classes"].tolist()
-    x_min, x_max = data["x_min"], data["x_max"]
-
+    weights = model_raw["weights"]
+    bias = model_raw["bias"]
+    classes = model_raw["classes"].tolist()
+    x_min, x_max = model_raw["x_min"], model_raw["x_max"]
+    RETAINED_FEATURES = model_raw["retained"]
 
     # X = df.filter(pandas.col('Hogwarts House') == 'Ravenclaw')
-    indices = X["Index"]
-    X = X.drop(columns=['Index', 'Last Name' ,'First Name', 'Birthday', 'Hogwarts House'])
+    indices = features_raw["Index"]
+    X = features_raw[RETAINED_FEATURES]
     X = X.replace('Left', -1).replace('Right', 1)
     X = X.fillna(0)
     X = scale(X, x_min, x_max)
@@ -29,16 +29,16 @@ try:
     X = X.to_numpy(dtype=numpy.float64)
     predictions = predict(X, weights, bias, classes)
 
-    data = numpy.column_stack((indices, predictions))
+    model_raw = numpy.column_stack((indices, predictions))
     numpy.savetxt(
-        "house.csv",
-        data,
+        "houses.csv",
+        model_raw,
         delimiter=",",
         fmt="%s",
         header="Index,Hogwarts House",
         comments="")
 
-    print("Predictions printed in house.csv")
+    print("Predictions printed in houses.csv")
 
 except FileNotFoundError as e:
     print("invalid file name: ", e)
